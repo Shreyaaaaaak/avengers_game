@@ -1,0 +1,410 @@
+/* ============================================================
+   Avengers: Infinity Crisis — Stylesheet
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --marvel-red: #E23636;
+  --marvel-gold: #F0A500;
+  --marvel-blue: #1B6CA8;
+  --dark-bg: #0a0a0f;
+  --card-bg: #111118;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --muted: #888899;
+}
+
+html, body {
+  height: 100%;
+  background: var(--dark-bg);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+
+#game-root {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--dark-bg);
+  color: var(--text);
+  width: 100%;
+  max-width: 720px;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.01) 2px,
+    rgba(255, 255, 255, 0.01) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.game-inner {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--marvel-red);
+  text-transform: uppercase;
+}
+
+.mission-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* ── Start Screen ────────────────────────────────────────── */
+
+.screen-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--marvel-red);
+  text-align: center;
+  letter-spacing: 6px;
+  margin-bottom: 4px;
+}
+
+.screen-sub {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.tag-line {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.start-btn,
+.restart-btn {
+  display: block;
+  margin: 0 auto;
+  background: var(--marvel-red);
+  color: #fff;
+  border: none;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 14px 36px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+/* ── Hero Select ─────────────────────────────────────────── */
+
+.hero-select {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.hero-card:hover {
+  border-color: var(--marvel-gold);
+  transform: translateY(-2px);
+}
+
+.hero-card.selected {
+  border-color: var(--marvel-red);
+  background: #1a0a0a;
+}
+
+.hero-icon {
+  font-size: 30px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.hero-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--marvel-gold);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.hero-power {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── Stats ───────────────────────────────────────────────── */
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--marvel-gold);
+}
+
+.health-bar {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.health-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+
+/* ── Infinity Stones ─────────────────────────────────────── */
+
+.stone-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.stone {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: border-color 0.3s, opacity 0.3s;
+}
+
+.stone.collected {
+  border-color: var(--marvel-gold);
+  opacity: 1;
+}
+
+.stone.missing {
+  opacity: 0.2;
+}
+
+/* ── Scene Box ───────────────────────────────────────────── */
+
+.scene-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  min-height: 140px;
+}
+
+.scene-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: var(--marvel-red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scene-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.scene-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.scene-text .highlight {
+  color: var(--marvel-gold);
+  font-weight: 600;
+}
+
+.scene-text .danger {
+  color: var(--marvel-red);
+}
+
+/* ── Choices ─────────────────────────────────────────────── */
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.choice-btn:hover {
+  border-color: var(--marvel-gold);
+  background: #1a1a0a;
+  color: var(--marvel-gold);
+}
+
+.choice-key {
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  background: #1a1a2a;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  min-width: 22px;
+  text-align: center;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Mission Log ─────────────────────────────────────────── */
+
+.log-box {
+  background: #07070d;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 1rem;
+  max-height: 90px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.5px;
+}
+
+.log-entry.new {
+  color: #aaccee;
+}
+
+/* ── Outcome screens ─────────────────────────────────────── */
+
+.outcome-icon {
+  font-size: 52px;
+  text-align: center;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 520px) {
+  .hero-select {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .screen-title {
+    font-size: 26px;
+  }
+}
